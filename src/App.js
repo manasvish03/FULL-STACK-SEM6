@@ -1,24 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import { ThemeProvider } from "@mui/material/styles";
+import { Button, Stack } from "@mui/material";
+
+import theme from "./theme";
+import LandingPage from "./components/LandingPage";
+import Dashboard from "./components/Dashboard";
+import AdminPanel from "./components/AdminPanel";
 
 function App() {
+  const [view, setView] = useState("landing");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider theme={theme}>
+      <Stack direction="row" spacing={2} sx={{ p: 2 }}>
+        <Button variant="contained" onClick={() => setView("landing")}>
+          Landing
+        </Button>
+        <Button variant="contained" onClick={() => setView("dashboard")}>
+          Dashboard
+        </Button>
+        <Button variant="contained" onClick={() => setView("admin")}>
+          Admin
+        </Button>
+      </Stack>
+
+      {view === "landing" && <LandingPage />}
+      {view === "dashboard" && <Dashboard />}
+      {view === "admin" && <AdminPanel />}
+    </ThemeProvider>
   );
 }
 
